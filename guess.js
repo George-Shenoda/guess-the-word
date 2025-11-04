@@ -165,7 +165,6 @@ function getHint(){
         let random = Math.floor(Math.random() * emptyEnabled.length)
         let randomInput = emptyEnabled[random]
         let indexFill = Array.from(enabledInputs).indexOf(randomInput)
-        console.log(random,randomInput,indexFill,word)
         if(indexFill !== -1) 
             randomInput.value = word[indexFill].toUpperCase()
     }
