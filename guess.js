@@ -150,6 +150,9 @@ function handleGuess(){
             });
             guessButton.disabled = true
             hint.disabled = true
+            setTimeout(() => {
+                window.location.reload()
+            }, 10000)
         }
     }
 }
