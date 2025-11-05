@@ -107,13 +107,17 @@ function handleGuess(){
         }
     }
     if (right) {
-        messge.innerHTML = `You Win`
+        messge.innerHTML = `You Win <br>
+        Refresh for new game`
         const allInputs = document.querySelectorAll(".inputs > div");
         allInputs.forEach(inp => {
             inp.classList.add("disabled-inputs")
         });
         guessButton.disabled = true
         hint.disabled = true
+        setTimeout(() => {
+            window.location.reload()
+        }, 10000)
     }
     else{
         if(currentTry < noOfTries){
@@ -146,6 +150,9 @@ function handleGuess(){
             });
             guessButton.disabled = true
             hint.disabled = true
+            setTimeout(() => {
+                window.location.reload()
+            }, 10000)
         }
     }
 }
@@ -165,6 +172,7 @@ function getHint(){
         let random = Math.floor(Math.random() * emptyEnabled.length)
         let randomInput = emptyEnabled[random]
         let indexFill = Array.from(enabledInputs).indexOf(randomInput)
+        console.log(random,randomInput,indexFill,word)
         if(indexFill !== -1) 
             randomInput.value = word[indexFill].toUpperCase()
     }
